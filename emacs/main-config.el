@@ -123,6 +123,8 @@
                                                "import matplotlib as mpl"
                                                "import matplotlib.patches as patches"
                                                "import matplotlib.pyplot as plt"
+                                               "plt.savefig(f\"{__name__[:-3]}.pdf\")"
+                                               "plt.savefig(f\"{__name__[:-3]}.png\", dpi=300)"
                                                "raise NotImplementedError(msg)"
                                                "raise RuntimeError(msg)"
                                                "raise TypeError(msg)"
