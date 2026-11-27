@@ -118,9 +118,15 @@
 
 (add-hook 'python-mode-hook (lambda () (setq ac-user-dictionary
                                              '("cartopy"
-                                               "matplotlib"
-                                               "matplotlib.patches"
-                                               "matplotlib.pyplot"
+                                               "import numpy as np"
+                                               "import xarray as xr"
+                                               "import matplotlib as mpl"
+                                               "import matplotlib.patches as patches"
+                                               "import matplotlib.pyplot as plt"
+                                               "raise NotImplementedError(msg)"
+                                               "raise RuntimeError(msg)"
+                                               "raise TypeError(msg)"
+                                               "raise ValueError(msg)"
                                                "xarray"
                                                ))))
 
