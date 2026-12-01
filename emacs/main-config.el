@@ -118,6 +118,7 @@
 
 (add-hook 'python-mode-hook (lambda () (setq ac-user-dictionary
                                              '("cartopy"
+                                               "plt.figure(figsize=(w_fig, h_fig))"
                                                "import numpy as np"
                                                "import xarray as xr"
                                                "import matplotlib as mpl"
