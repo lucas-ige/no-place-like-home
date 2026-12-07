@@ -112,6 +112,7 @@ Python:                          C:
          (decoration (concat indent cstart decoration cend))
          (banner (concat decoration "\n" indent line "\n" decoration))
          )
+    ;; Insert the banner
     (deactivate-mark)
     (delete-region (line-beginning-position) (line-end-position))
     (insert banner)
