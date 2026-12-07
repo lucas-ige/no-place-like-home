@@ -76,6 +76,53 @@
   )
 )
 
+(defun make-banner ()
+  "Turn the current line into a three-line comment banner.
+If the line is not commented yet, comment it first using the
+comment syntax of the current major mode. All three banner
+lines have the same length, with exactly one space after the
+opening and one space before the closing comment delimiter.
+
+Examples:
+
+Python:                          C:
+  # ----------------------- #      /* ----------------------- */
+  # This is a section title #      /* This is a section title */
+  # ----------------------- #      /* ----------------------- */"
+  (interactive)
+  (let* (
+         ;; Save current position
+         (start-col (current-column))
+         (start-line (line-beginning-position))
+         ;; Get current indent and current line as raw strings
+         (indent (apply 'string (make-list (current-indentation) ?\ )))
+         (line (string-trim (buffer-substring-no-properties (line-beginning-position) (line-end-position))))
+         ;; Determine the opening and closing sequence for the banner
+         (cstart (or (and (boundp 'comment-start) comment-start) "#"))
+         (cstart (if (string-suffix-p " " cstart) cstart (concat cstart " ")))
+         (cend_tmp (or (and (boundp 'comment-end) comment-end) "#"))
+         (cend_tmp (if (string-prefix-p " " cend_tmp) cend_tmp (concat " " cend_tmp)))
+         (cend (if (string= cend_tmp " ") (apply 'string (reverse (string-to-list cstart))) cend_tmp))
+         ;; Comment line if not already commented
+         (start-col (+ start-col (if (string-prefix-p cstart line) 0 (length cstart))))
+         (line (if (string-prefix-p cstart line) line (concat cstart line)))
+         (line (if (string-suffix-p cend line) line (concat line cend)))
+         ;; Create the banner
+         (decoration (make-string (- (length line) (length cstart) (length cend)) ?-))
+         (decoration (concat indent cstart decoration cend))
+         (banner (concat decoration "\n" indent line "\n" decoration))
+         )
+    (deactivate-mark)
+    (delete-region (line-beginning-position) (line-end-position))
+    (insert banner)
+    (goto-char start-line)
+    (forward-line 1)
+    (move-to-column start-col)
+    )
+  )
+
+(global-set-key (kbd "C-c y") #'make-banner)
+
 ;; Remap some keys for convenience
 
 ;; Moving around
