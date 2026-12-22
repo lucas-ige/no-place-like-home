@@ -311,6 +311,10 @@ Python:                          C:
 
 (setq custom-theme-directory (concat (file-name-directory (or load-file-name (buffer-file-name))) "themes"))
 
+;; Customize appearance
+
+(unless (display-graphic-p) (menu-bar-mode -1))
+
 ;; Load local configuration file if any
 
 (load "~/.emacs_local" 1)

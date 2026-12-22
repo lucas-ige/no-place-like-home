@@ -31,6 +31,7 @@
  '(font-lock-type-face ((t (:foreground "#90ee90"))))
  '(font-lock-variable-name-face ((t (:foreground "#ffe4b5"))))
  '(font-lock-variable-use-face ((t (:inherit (font-lock-variable-name-face)))))
+ '(mode-line ((t (:background "#555555"))))
  )
 
 (provide-theme 'pasteldark)
