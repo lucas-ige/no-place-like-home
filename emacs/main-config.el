@@ -162,6 +162,16 @@ Python:                          C:
 
 (setq-default c-basic-offset 4)
 
+(defun format-current-buffer-with-clang-format ()
+  (interactive)
+  "Format current buffer with clang-format."
+  (call-process "clang-format" nil nil nil "-i" (buffer-file-name))
+  (revert-buffer-with-fine-grain :ignore-auto :noconfirm))
+(if (eq (call-process "which" nil nil nil "clang-format") 0)
+    (add-hook 'c-mode-hook (lambda () (
+      add-hook 'after-save-hook 'format-current-buffer-with-clang-format nil t)))
+  ())
+
 ;; Python mode
 
 (add-hook 'python-mode-hook (lambda () (setq ac-user-dictionary
@@ -296,6 +306,10 @@ Python:                          C:
   )
 (add-to-list 'auto-mode-alist '("\\.def\\'" . apptainerdef-mode))
 (add-hook 'apptainerdef-mode-hook 'font-lock-fontify-buffer)
+
+;; Make my custom themes discoverable
+
+(setq custom-theme-directory (concat (file-name-directory (or load-file-name (buffer-file-name))) "themes"))
 
 ;; Load local configuration file if any
 
