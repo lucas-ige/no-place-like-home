@@ -11,7 +11,7 @@
 
 (custom-theme-set-faces
  'pasteldark
- '(default ((t (:family "default" :foundry "default" :width normal :height 1 :weight normal :slant normal :underline nil :overline nil :extend nil :strike-through nil :box nil :inverse-video nil :foreground "#fffff0" :background "#2e3436" :stipple nil :inherit nil))))
+ '(default ((t (:family "default" :foundry "default" :width normal :height 1 :weight normal :slant normal :underline nil :overline nil :extend nil :strike-through nil :box nil :inverse-video nil :foreground "#fffff0" :background "#333333" :stipple nil :inherit nil))))
  '(minibuffer-prompt ((t (:foreground "#ff7f50"))))
  '(region ((t (:extend t :background "#483d8b"))))
  '(trailing-whitespace ((t (:background "#e6e6fa"))))
