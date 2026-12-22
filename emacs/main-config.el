@@ -161,7 +161,19 @@ Python:                          C:
 ;; CC modes (C, C++, Java, etc.)
 
 (setq-default c-basic-offset 4)
+(setq-default c-basic-indent 4)
 
+;; Use clangd as LSP server
+(if (eq (and (eq system-type 'gnu/linux) (call-process "which" nil nil nil "clangd")) 0)
+    (progn
+      (require 'eglot)
+      (add-hook 'c-mode-hook 'eglot-ensure)
+      (add-hook 'c++-mode-hook 'eglot-ensure)
+      (add-hook 'c-or-c++-mode-hook 'eglot-ensure)
+      )
+  ())
+
+;; Auto-format with clang-format on save
 (defun format-current-buffer-with-clang-format ()
   (interactive)
   "Format current buffer with clang-format."
@@ -191,6 +203,18 @@ Python:                          C:
                                                "xarray"
                                                ))))
 
+;; Use ruff for formatting and as LSP server
+;; --> On GNU/Linux
+(if (eq (and (eq system-type 'gnu/linux) (call-process "which" nil nil nil "ruff")) 0)
+    (progn
+      (with-eval-after-load 'eglot
+        (add-to-list 'eglot-server-programs
+                     '(python-base-mode . ("ruff" "server"))))
+      (add-hook 'python-base-mode-hook
+                (lambda ()
+                  (eglot-ensure)
+                  (add-hook 'after-save-hook 'eglot-format nil t))))
+  ())
 ;; --> On MacOS, running eglot requires permissions that I am not willing to give, so I use a hand-hack to auto-format
 ;;     with Ruff on save
 (defun format-current-buffer-with-ruff ()
